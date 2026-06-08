@@ -1,0 +1,57 @@
+/* Estilo geral da página */
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(90deg, #073f92 0%, #006c93 48%, #00998f 100%);
+}
+
+/* Container principal do conteúdo */
+.container {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 32px;
+}
+
+/* Botão que chama o prompt */
+button {
+  font-family: inherit;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  border: 2px solid white;
+  background: white;
+  color: #073f92;
+  box-shadow: 0 4px 12px rgb(0 38 84 / 0.35);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+/* Efeito visual quando o mouse passa em cima do botão */
+button:hover {
+  background: #00c2b8;
+  color: white;
+  box-shadow: 0 6px 16px rgb(0 38 84 / 0.45);
+}
+
+/* Lista onde os equipamentos aparecem */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Cada equipamento adicionado na lista */
+li {
+  margin: 5px 0;
+  padding: 10px;
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 5px;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Exercício 1 - Cadastro de equipamentos</title>
+    <link rel="stylesheet" href="index.css" />
+    <script src="index.js" defer></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="header">
+        <p class="eyebrow">Aula 1</p>
+        <h1>Cadastro de equipamentos</h1>
+        <p>
+          Complete o JavaScript para cadastrar, validar, filtrar e renderizar
+          equipamentos na página.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Novo equipamento</h2>
+
+        <form id="equipment-form">
+          <label for="name-input">Nome do equipamento</label>
+          <input id="name-input" name="name" type="text" placeholder="Ex: Notebook" />
+
+          <label for="category-input">Categoria</label>
+          <select id="category-input" name="category">
+            <option value="">Selecione uma categoria</option>
+            <option value="Computador">Computador</option>
+            <option value="Áudio">Áudio</option>
+            <option value="Vídeo">Vídeo</option>
+            <option value="Rede">Rede</option>
+            <option value="Outro">Outro</option>
+          </select>
+
+          <label for="asset-input">Número de patrimônio</label>
+          <input id="asset-input" name="asset" type="text" placeholder="Ex: PAT-001" />
+
+          <button type="submit">Cadastrar equipamento</button>
+        </form>
+
+        <p id="message" class="message">Preencha os dados para começar.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Consulta</h2>
+
+        <label for="search-input">Buscar por nome</label>
+        <input id="search-input" type="search" placeholder="Digite parte do nome" />
+
+        <div class="summary">
+          <p>Total cadastrado: <strong id="total-output">0</strong></p>
+          <p>Nomes cadastrados: <strong id="names-output">-</strong></p>
+        </div>
+
+        <ul id="equipment-list" class="equipment-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>

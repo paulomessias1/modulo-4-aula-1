@@ -1,96 +1,145 @@
 // Exercício 1 - Cadastro de equipamentos
-// Complete os TODOs usando os conceitos da Aula 1.
+// A ideia deste arquivo é controlar a página usando JavaScript.
 
-// TODO 1:
-// Crie um array chamado equipments para guardar os equipamentos cadastrados.
+// Este array é a "memória" da aplicação enquanto a página está aberta.
+// Cada equipamento cadastrado será guardado aqui dentro como um objeto.
+const equipments = [];
 
-// TODO 2:
-// Pegue os elementos do HTML usando document.querySelector.
-// Você vai precisar destes elementos:
-// - formulário
-// - campo de nome
-// - campo de categoria
-// - campo de patrimônio
-// - campo de busca
-// - parágrafo de mensagem
-// - total cadastrado
-// - nomes cadastrados
-// - lista de equipamentos
+// Aqui buscamos no HTML todos os elementos que o JavaScript vai usar.
+// O querySelector encontra um elemento pelo seletor, igual fazemos no CSS.
+const form = document.querySelector("#equipment-form");
+const nameInput = document.querySelector("#name-input");
+const categoryInput = document.querySelector("#category-input");
+const assetInput = document.querySelector("#asset-input");
+const searchInput = document.querySelector("#search-input");
+const messageParagraph = document.querySelector("#message");
+const totalOutput = document.querySelector("#total-output");
+const namesOutput = document.querySelector("#names-output");
+const equipmentList = document.querySelector("#equipment-list");
 
-// TODO 3:
-// Adicione o evento "submit" no formulário.
-// A função chamada deve impedir o recarregamento da página com preventDefault().
+// Eventos conectam ações do usuário com funções do JavaScript.
+// Quando o formulário for enviado, chamamos addEquipment.
+form.addEventListener("submit", addEquipment);
 
-// TODO 4:
-// Adicione o evento "input" no campo de busca.
-// Sempre que o usuário digitar, a lista deve ser renderizada novamente.
+// Quando o usuário digitar na busca, renderizamos a lista novamente.
+searchInput.addEventListener("input", renderEquipments);
 
 function addEquipment(event) {
-  // TODO 5:
-  // Impedir o comportamento padrão do formulário.
+  // Formulários recarregam a página por padrão.
+  // O preventDefault impede esse recarregamento.
+  event.preventDefault();
 
-  // TODO 6:
-  // Ler os valores dos campos e usar trim() para remover espaços extras.
+  // value pega o valor digitado.
+  // trim remove espaços extras no começo e no fim.
+  const name = nameInput.value.trim();
+  const category = categoryInput.value.trim();
+  const asset = assetInput.value.trim();
 
-  // TODO 7:
-  // Validar os campos obrigatórios:
-  // - nome não pode ser vazio
-  // - categoria não pode ser vazia
-  // - patrimônio não pode ser vazio
-  // Se algum campo estiver vazio, mostre uma mensagem e pare a função com return.
+  // Se algum campo obrigatório estiver vazio, mostramos uma mensagem
+  // e usamos return para parar a função naquele ponto.
+  if (name === "") {
+    showMessage("O nome do equipamento é obrigatório.");
+    return;
+  }
 
-  // TODO 8:
-  // Usar find() para verificar se já existe equipamento com o mesmo patrimônio.
-  // Se existir, mostre uma mensagem e pare a função com return.
+  if (category === "") {
+    showMessage("A categoria do equipamento é obrigatória.");
+    return;
+  }
 
-  // TODO 9:
-  // Criar um objeto equipment com:
-  // - name
-  // - category
-  // - asset
+  if (asset === "") {
+    showMessage("O patrimônio do equipamento é obrigatório.");
+    return;
+  }
 
-  // TODO 10:
-  // Adicionar o objeto no array usando push().
+  // find procura no array o primeiro item que combina com a condição.
+  // Aqui queremos saber se já existe um equipamento com o mesmo patrimônio.
+  const repeatedEquipment = equipments.find((equipment) => {
+    return equipment.asset === asset;
+  });
 
-  // TODO 11:
-  // Limpar o formulário, mostrar mensagem de sucesso e chamar renderEquipments().
+  if (repeatedEquipment) {
+    showMessage("Já existe um equipamento com esse patrimônio.");
+    return;
+  }
+
+  // Criamos um objeto para representar um equipamento.
+  const equipment = {
+    name: name,
+    category: category,
+    asset: asset,
+  };
+
+  // push adiciona o novo objeto no final do array.
+  equipments.push(equipment);
+
+  // Depois do cadastro, limpamos o formulário,
+  // mostramos uma mensagem e atualizamos a lista na tela.
+  form.reset();
+  showMessage("Equipamento cadastrado com sucesso!");
+  renderEquipments();
 }
 
 function renderEquipments() {
-  // TODO 12:
-  // Ler o valor do campo de busca.
-  // Use toLowerCase() para facilitar a comparação.
+  // Pegamos o texto da busca em letras minúsculas.
+  // Isso deixa a comparação mais fácil.
+  const searchTerm = searchInput.value.toLowerCase();
 
-  // TODO 13:
-  // Usar filter() para criar uma lista filtrada pelo nome do equipamento.
+  // filter cria um novo array apenas com os equipamentos que passam no teste.
+  // Neste caso, o nome precisa conter o texto digitado na busca.
+  const filteredEquipments = equipments.filter((equipment) => {
+    return equipment.name.toLowerCase().includes(searchTerm);
+  });
 
-  // TODO 14:
-  // Limpar a lista usando innerHTML = "".
+  // Limpamos a lista antes de desenhar de novo.
+  // Assim evitamos itens duplicados na tela.
+  equipmentList.innerHTML = "";
 
-  // TODO 15:
-  // Se a lista filtrada estiver vazia, mostre um <li> com uma mensagem.
+  if (filteredEquipments.length === 0) {
+    const li = document.createElement("li");
 
-  // TODO 16:
-  // Usar forEach() para percorrer a lista filtrada.
-  // Para cada equipamento:
-  // - criar um li com document.createElement("li")
-  // - preencher o texto ou HTML do li
-  // - adicionar na lista com appendChild()
+    li.textContent = "Nenhum equipamento encontrado.";
+    equipmentList.appendChild(li);
 
-  // TODO 17:
-  // Chamar updateSummary().
+    updateSummary();
+    return;
+  }
+
+  // forEach percorre o array filtrado.
+  // Para cada equipamento, criamos um li e colocamos dentro da ul.
+  filteredEquipments.forEach((equipment) => {
+    const li = document.createElement("li");
+
+    li.innerHTML = `
+      <strong>${equipment.name}</strong>
+      - ${equipment.category}
+      (Patrimônio: ${equipment.asset})
+    `;
+
+    equipmentList.appendChild(li);
+  });
+
+  updateSummary();
 }
 
 function updateSummary() {
-  // TODO 18:
-  // Mostrar no total-output a quantidade de equipamentos cadastrados.
+  // Mostra a quantidade total de equipamentos cadastrados.
+  totalOutput.textContent = equipments.length;
 
-  // TODO 19:
-  // Usar map() para criar uma lista apenas com os nomes dos equipamentos.
-  // Depois, mostrar esses nomes no names-output usando join(", ").
+  // map cria um novo array apenas com os nomes dos equipamentos.
+  const names = equipments.map((equipment) => {
+    return equipment.name;
+  });
+
+  // join transforma o array de nomes em um único texto.
+  if (names.length === 0) {
+    namesOutput.textContent = "-";
+  } else {
+    namesOutput.textContent = names.join(", ");
+  }
 }
 
 function showMessage(text) {
-  // TODO 20:
-  // Alterar o textContent do parágrafo de mensagem.
+  // textContent altera o texto que aparece dentro do parágrafo de mensagem.
+  messageParagraph.textContent = text;
 }
